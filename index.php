@@ -1,3 +1,14 @@
+<?php
+session_start();
+require_once 'config/Koneksi.php';
+
+$db = new Koneksi();
+$conn = $db->getConnection();
+$resultGames = $conn->query("SELECT * FROM games ORDER BY id_game DESC");
+?>
+
+
+
 <!doctype html>
 <html lang="en">
   <head>
