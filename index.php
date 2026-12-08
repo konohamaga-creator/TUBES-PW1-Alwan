@@ -1,10 +1,10 @@
 <?php
 session_start();
-require_once 'config/Koneksi.php';
+require_once 'model/Game.php';
 
-$db = new Koneksi();
-$conn = $db->getConnection();
-$resultGames = $conn->query("SELECT * FROM games ORDER BY id_game DESC");
+$gameModel = new Game();
+$resultGames = $gameModel->getAllGames();
+$totalGames = $gameModel->countGames();
 ?>
 
 
@@ -62,7 +62,7 @@ $resultGames = $conn->query("SELECT * FROM games ORDER BY id_game DESC");
           <div class="community-right">
             <!-- Elemen Halaman (Angka 1 + Ikon Dokumen) -->
             <div class="stat-group">
-              <span class="stat-num">1</span>
+              <span class="stat-num"><?= $totalGames ?></span>
               <i class="fa-regular fa-file-lines stat-icon"></i>
             </div>
 
