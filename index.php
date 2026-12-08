@@ -60,7 +60,7 @@ $totalGames = $gameModel->countGames();
 
           <!-- Sisi Kanan Community Banner -->
           <div class="community-right">
-            <!-- Elemen Halaman (Angka 1 + Ikon Dokumen) -->
+            <!-- Elemen Halaman (Ikon Dokumen) -->
             <div class="stat-group">
               <span class="stat-num"><?= $totalGames ?></span>
               <i class="fa-regular fa-file-lines stat-icon"></i>
@@ -144,27 +144,14 @@ $totalGames = $gameModel->countGames();
         <section class="card updates-section">
           <h3>Update Games</h3>
           <div class="updates-grid">
-            <div class="update-card">
-              <div class="thumb">
-                <img src="pokemon1.jpg" alt="Pokemon Champions" />
-              </div>
-              <p>Pokemon Champions</p>
-            </div>
-            <div class="update-card">
-              <div class="thumb">
-                <img
-                  src="zelda1.jpg"
-                  alt="The Legend of Zelda: Ocarina of Time Remake"
-                />
-              </div>
-              <p>The Legend of Zelda: Ocarina of Time Remake</p>
-            </div>
-            <div class="update-card">
-              <div class="thumb">
-                <img src="onepiece1.jpg" alt="One Piece: Grand Gourmet" />
-              </div>
-              <p>One Piece: Grand Gourmet</p>
-            </div>
+            <?php while ($game = $resultGames->fetch_assoc()) : ?>
+              <a href="detail.php?id=<?= $game['id_game']; ?>" class="update-card" style="text-decoration: none; color: inherit;">
+                <div class="thumb">
+                  <img src="<?= htmlspecialchars($game['gambar']); ?>" alt="<?= htmlspecialchars($game['judul']); ?>" />
+                </div>
+                <p><?= htmlspecialchars($game['judul']); ?></p>
+              </a>
+            <?php endwhile; ?>
           </div>
         </section>
       </main>
