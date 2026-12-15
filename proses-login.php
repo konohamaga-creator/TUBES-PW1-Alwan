@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $password = $_POST['password'];
 
     if ($auth->login($email, $password)) {
-        header("Location: index.php");
+        header("Location: dashboard.php");
         exit;
     } else {
         header("Location: login.php?error=1");

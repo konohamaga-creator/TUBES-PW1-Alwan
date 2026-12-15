@@ -7,15 +7,13 @@ $resultGames = $gameModel->getAllGames();
 $totalGames = $gameModel->countGames();
 ?>
 
-
-
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Game Wiki</title>
-   <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/style.css?v=2">
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -32,21 +30,24 @@ $totalGames = $gameModel->countGames();
         </div>
 
         <div class="user-actions">
-    <div class="search-box">
-        <i class="fa-solid fa-magnifying-glass search-icon"></i>
-        <input type="text" placeholder="Search" />
-    </div>
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" placeholder="Search" />
+          </div>
 
-    <?php if (isset($_SESSION['login'])): ?>
-        <span class="btn-link" style="cursor: default;">
-            <i class="fa-solid fa-user"></i> <?= htmlspecialchars($_SESSION['username']); ?>
-        </span>
-        <a href="logout.php" class="btn-primary" style="text-decoration: none; background-color: #dc3545;">Logout</a>
-    <?php else: ?>
-        <a href="login.php" class="btn-link" style="text-decoration: none;">Sign In</a>
-        <a href="register.php" class="btn-primary" style="text-decoration: none;">Create Account</a>
-    <?php endif; ?>
-</div>
+          <?php if (isset($_SESSION['login'])): ?>
+            <a href="dashboard.php" class="btn-link" style="text-decoration: none; color: #facc15;">
+              <i class="fa-solid fa-gauge"></i> Dashboard
+            </a>
+            <span class="btn-link" style="cursor: default;">
+              <i class="fa-solid fa-user"></i> <?= htmlspecialchars($_SESSION['username']); ?>
+            </span>
+            <a href="logout.php" class="btn-primary" style="text-decoration: none; background-color: #dc3545;">Logout</a>
+          <?php else: ?>
+            <a href="login.php" class="btn-link" style="text-decoration: none;">Sign In</a>
+            <a href="register.php" class="btn-primary" style="text-decoration: none;">Create Account</a>
+          <?php endif; ?>
+        </div>
       </div>
 
       <!-- Community Banner -->
@@ -127,7 +128,7 @@ $totalGames = $gameModel->countGames();
           <h2>Welcome to Game Wiki!</h2>
           <div class="welcome-banner">
             <img
-              src="zelda2.jpg"
+              src="img/zelda2.jpg"
               alt="Featured Game Artwork"
               class="hero-artwork"
             />
@@ -155,7 +156,7 @@ $totalGames = $gameModel->countGames();
             <?php while ($game = $resultGames->fetch_assoc()) : ?>
               <a href="detail.php?id=<?= $game['id_game']; ?>" class="update-card" style="text-decoration: none; color: inherit;">
                 <div class="thumb">
-                  <img src="<?= htmlspecialchars($game['gambar']); ?>" alt="<?= htmlspecialchars($game['judul']); ?>" />
+                  <img src="img/<?= htmlspecialchars($game['gambar']); ?>" alt="<?= htmlspecialchars($game['judul']); ?>" />
                 </div>
                 <p><?= htmlspecialchars($game['judul']); ?></p>
               </a>
