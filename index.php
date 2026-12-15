@@ -15,7 +15,7 @@ $totalGames = $gameModel->countGames();
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Game Wiki</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="css/style.css">
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -32,13 +32,21 @@ $totalGames = $gameModel->countGames();
         </div>
 
         <div class="user-actions">
-          <div class="search-box">
-            <i class="fa-solid fa-magnifying-glass search-icon"></i>
-            <input type="text" placeholder="Search" />
-          </div>
-          <button class="btn-link">Sign In</button>
-          <button class="btn-primary">Create Account</button>
-        </div>
+    <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" placeholder="Search" />
+    </div>
+
+    <?php if (isset($_SESSION['login'])): ?>
+        <span class="btn-link" style="cursor: default;">
+            <i class="fa-solid fa-user"></i> <?= htmlspecialchars($_SESSION['username']); ?>
+        </span>
+        <a href="logout.php" class="btn-primary" style="text-decoration: none; background-color: #dc3545;">Logout</a>
+    <?php else: ?>
+        <a href="login.php" class="btn-link" style="text-decoration: none;">Sign In</a>
+        <a href="register.php" class="btn-primary" style="text-decoration: none;">Create Account</a>
+    <?php endif; ?>
+</div>
       </div>
 
       <!-- Community Banner -->

@@ -20,7 +20,7 @@ if (!$game) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($game['judul']); ?> - Game Wiki</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <div style="max-width: 900px; margin: 40px auto; padding: 24px; background: #1e1e24; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
