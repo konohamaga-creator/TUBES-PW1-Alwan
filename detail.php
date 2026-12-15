@@ -8,10 +8,20 @@ $gameModel = new Game();
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 $game = $gameModel->getGameById($id);
 
-// Cek asal halaman (dari dashboard atau beranda)
+// Cek asal halaman (dari artikel-game, dashboard, atau beranda)
+$dariArtikel   = (isset($_GET['from']) && $_GET['from'] === 'artikel');
 $dariDashboard = (isset($_GET['from']) && $_GET['from'] === 'dashboard');
-$linkKembali   = $dariDashboard ? 'dashboard.php' : 'index.php';
-$teksKembali   = $dariDashboard ? '&larr; Kembali ke Dashboard' : '&larr; Kembali ke Beranda';
+
+if ($dariArtikel) {
+    $linkKembali = 'artikel-game.php';
+    $teksKembali = '&larr; Kembali ke Daftar Artikel Game';
+} elseif ($dariDashboard) {
+    $linkKembali = 'dashboard.php';
+    $teksKembali = '&larr; Kembali ke Dashboard';
+} else {
+    $linkKembali = 'index.php';
+    $teksKembali = '&larr; Kembali ke Beranda';
+}
 
 // Jika ID tidak ditemukan di database, kembalikan ke halaman asal
 if (!$game) {
