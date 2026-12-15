@@ -77,12 +77,16 @@ body {
   outline: none;
 }
 
-.user-actions button {
+.user-actions button,
+.user-actions a,
+.user-actions span {
+  display: inline-block;
   padding: 6px 14px;
   border-radius: 4px;
   cursor: pointer;
   font-size: 0.85rem;
   font-weight: bold;
+  text-decoration: none;
 }
 
 .btn-link {
@@ -92,7 +96,7 @@ body {
 }
 
 .btn-primary {
-  background-color: #2b7fff; /* Mempertahankan warna tombol biru milikmu */
+  background-color: #2b7fff; /* Mempertahankan warna tombol biru */
   color: #fff;
   border: none;
 }
