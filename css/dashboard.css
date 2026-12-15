@@ -1,0 +1,142 @@
+/* Header & Subjudul Dashboard */
+.dash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dash-subtitle {
+  color: #9ca3af;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.dash-section-title {
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+/* Navbar Link & Badge khusus Dashboard */
+.logo-link {
+  text-decoration: none;
+}
+
+.user-badge {
+  color: #facc15;
+  cursor: default;
+}
+
+.btn-logout {
+  background-color: #dc3545;
+}
+
+.btn-logout:hover {
+  background-color: #bb2d3b;
+}
+
+/* Kartu Statistik */
+.dash-stats {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.stat-box {
+  flex: 1;
+  min-width: 200px;
+  background-color: #121216;
+  border: 1px solid #2e2e38;
+  border-radius: 8px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.stat-box i {
+  font-size: 2rem;
+  color: #2b7fff;
+}
+
+.stat-box.gold i {
+  color: #facc15;
+}
+
+.stat-box h4 {
+  font-size: 1.5rem;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.stat-box p {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+/* Tabel Daftar Game */
+.table-responsive {
+  overflow-x: auto;
+}
+
+.wiki-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 0.9rem;
+}
+
+.wiki-table th,
+.wiki-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid #26262c;
+}
+
+.wiki-table th {
+  background-color: #121216;
+  color: #facc15;
+  font-weight: bold;
+}
+
+.wiki-table tr:hover {
+  background-color: #1f1f24;
+}
+
+.empty-table {
+  text-align: center;
+  color: #9ca3af;
+}
+
+.thumb-mini {
+  width: 65px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #3a3a45;
+}
+
+/* Tombol Aksi */
+.btn-back-home {
+  background-color: #26262e;
+  color: #efeff1;
+  padding: 8px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: bold;
+  border: 1px solid #353540;
+  transition: background-color 0.2s;
+}
+
+.btn-back-home:hover {
+  background-color: #32323c;
+}
+
+.btn-detail-sm {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}

@@ -7,7 +7,7 @@ if (!isset($_SESSION['login'])) {
     exit;
 }
 
-// Koneksi langsung ke database db_gamewiki (tanpa tergantung nama variabel di Koneksi.php)
+// Koneksi langsung ke database db_gamewiki
 $conn = new mysqli("localhost", "root", "", "db_gamewiki");
 if ($conn->connect_error) {
     die("Koneksi gagal: " . $conn->connect_error);
@@ -28,103 +28,21 @@ $totalUsers = $resUsers ? $resUsers->fetch_assoc()['total'] : 0;
     <title>Dashboard - Game Wiki</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css?v=3">
-    <style>
-        .dash-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-        .dash-stats {
-            display: flex;
-            gap: 16px;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
-        }
-        .stat-box {
-            flex: 1;
-            min-width: 200px;
-            background-color: #121216;
-            border: 1px solid #2e2e38;
-            border-radius: 8px;
-            padding: 18px 20px;
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-        .stat-box i {
-            font-size: 2rem;
-            color: #2b7fff;
-        }
-        .stat-box.gold i {
-            color: #facc15;
-        }
-        .stat-box h4 {
-            font-size: 1.5rem;
-            color: #ffffff;
-            margin-bottom: 2px;
-        }
-        .stat-box p {
-            font-size: 0.85rem;
-            color: #9ca3af;
-        }
-        .wiki-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 12px;
-            font-size: 0.9rem;
-        }
-        .wiki-table th, .wiki-table td {
-            padding: 12px 14px;
-            text-align: left;
-            border-bottom: 1px solid #26262c;
-        }
-        .wiki-table th {
-            background-color: #121216;
-            color: #facc15;
-            font-weight: bold;
-        }
-        .wiki-table tr:hover {
-            background-color: #1f1f24;
-        }
-        .thumb-mini {
-            width: 65px;
-            height: 40px;
-            object-fit: cover;
-            border-radius: 4px;
-            border: 1px solid #3a3a45;
-        }
-        .btn-back-home {
-            background-color: #26262e;
-            color: #efeff1;
-            padding: 8px 14px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: bold;
-            border: 1px solid #353540;
-            transition: background-color 0.2s;
-        }
-        .btn-back-home:hover {
-            background-color: #32323c;
-        }
-    </style>
+    <link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body>
 
     <header class="site-header">
         <div class="global-header">
-            <a href="index.php" class="logo" style="text-decoration: none;">
+            <a href="index.php" class="logo logo-link">
                 <i class="fa-solid fa-crown logo-icon"></i>
                 <span class="logo-text">Game Wiki</span>
             </a>
 
             <div class="user-actions">
                 <a href="index.php" class="btn-link"><i class="fa-solid fa-house"></i> Beranda</a>
-                <span style="color: #facc15;"><i class="fa-solid fa-user-shield"></i> <?= htmlspecialchars($_SESSION['username']); ?></span>
-                <a href="logout.php" class="btn-primary" style="background-color: #dc3545;">Logout</a>
+                <span class="user-badge"><i class="fa-solid fa-user-shield"></i> <?= htmlspecialchars($_SESSION['username']); ?></span>
+                <a href="logout.php" class="btn-primary btn-logout">Logout</a>
             </div>
         </div>
     </header>
@@ -134,7 +52,7 @@ $totalUsers = $resUsers ? $resUsers->fetch_assoc()['total'] : 0;
             <div class="dash-header">
                 <div>
                     <h2>Dashboard Kontributor Game Wiki</h2>
-                    <p style="color: #9ca3af; font-size: 0.9rem; margin-top: 4px;">
+                    <p class="dash-subtitle">
                         Selamat datang kembali, <strong><?= htmlspecialchars($_SESSION['username']); ?></strong>! Halaman ini diproteksi oleh PHP Session.
                     </p>
                 </div>
@@ -165,8 +83,8 @@ $totalUsers = $resUsers ? $resUsers->fetch_assoc()['total'] : 0;
                 </div>
             </div>
 
-            <h3 style="margin-bottom: 10px; font-size: 1.1rem;">Daftar Artikel Game di Database</h3>
-            <div style="overflow-x: auto;">
+            <h3 class="dash-section-title">Daftar Artikel Game di Database</h3>
+            <div class="table-responsive">
                 <table class="wiki-table">
                     <thead>
                         <tr>
@@ -192,7 +110,7 @@ $totalUsers = $resUsers ? $resUsers->fetch_assoc()['total'] : 0;
                                     <td><?= htmlspecialchars($row['developer'] ?? '-'); ?></td>
                                     <td><?= htmlspecialchars($row['tahun_rilis'] ?? '-'); ?></td>
                                     <td>
-                                        <a href="detail.php?id=<?= $row['id_game']; ?>" class="btn-primary" style="padding: 5px 10px; font-size: 0.8rem;">
+                                        <a href="detail.php?id=<?= $row['id_game']; ?>&from=dashboard" class="btn-primary btn-detail-sm">
                                             <i class="fa-solid fa-eye"></i> Detail
                                         </a>
                                     </td>
@@ -200,7 +118,7 @@ $totalUsers = $resUsers ? $resUsers->fetch_assoc()['total'] : 0;
                             <?php endwhile; ?>
                         <?php else: ?>
                             <tr>
-                                <td colspan="7" style="text-align: center; color: #9ca3af;">Belum ada data game di database.</td>
+                                <td colspan="7" class="empty-table">Belum ada data game di database.</td>
                             </tr>
                         <?php endif; ?>
                     </tbody>

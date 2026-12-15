@@ -8,9 +8,14 @@ $gameModel = new Game();
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 $game = $gameModel->getGameById($id);
 
-// Jika ID tidak ditemukan di database, kembalikan ke halaman utama
+// Cek asal halaman (dari dashboard atau beranda)
+$dariDashboard = (isset($_GET['from']) && $_GET['from'] === 'dashboard');
+$linkKembali   = $dariDashboard ? 'dashboard.php' : 'index.php';
+$teksKembali   = $dariDashboard ? '&larr; Kembali ke Dashboard' : '&larr; Kembali ke Beranda';
+
+// Jika ID tidak ditemukan di database, kembalikan ke halaman asal
 if (!$game) {
-    header("Location: index.php");
+    header("Location: " . $linkKembali);
     exit;
 }
 ?>
@@ -24,10 +29,10 @@ if (!$game) {
 </head>
 <body>
     <div style="max-width: 900px; margin: 40px auto; padding: 24px; background: #1e1e24; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-        <a href="index.php" style="display: inline-block; margin-bottom: 20px; text-decoration: none; font-weight: bold;">&larr; Kembali ke Beranda</a>
+        <a href="<?= $linkKembali; ?>" style="display: inline-block; margin-bottom: 20px; text-decoration: none; font-weight: bold; color: #facc15;"><?= $teksKembali; ?></a>
         
         <div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start;">
-            <img src="<?= htmlspecialchars($game['gambar']); ?>" alt="<?= htmlspecialchars($game['judul']); ?>" style="width: 280px; border-radius: 8px; object-fit: cover;">
+            <img src="img/<?= htmlspecialchars($game['gambar']); ?>" alt="<?= htmlspecialchars($game['judul']); ?>" style="width: 280px; border-radius: 8px; object-fit: cover;">
             
             <div style="flex: 1; min-width: 260px;">
                 <h1 style="margin-top: 0;"><?= htmlspecialchars($game['judul']); ?></h1>
