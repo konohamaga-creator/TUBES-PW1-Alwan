@@ -1,0 +1,166 @@
+/* ===== HALAMAN GENRE GAMES (genre.php) ===== */
+.genre-filter-bar {
+  padding: 16px 18px;
+}
+
+.genre-filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.genre-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background-color: #121216;
+  border: 1px solid #2d2d36;
+  color: #d4d4d8;
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.genre-pill:hover {
+  border-color: #5a22c9;
+  color: #fff;
+  background-color: #1b1829;
+}
+
+.genre-pill.active {
+  background-color: #2b7fff;
+  border-color: #2b7fff;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(43, 127, 255, 0.45);
+}
+
+.pill-count {
+  background-color: rgba(255, 255, 255, 0.14);
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+}
+
+/* Grup per Genre */
+.genre-group-card {
+  padding: 18px 20px;
+}
+
+.genre-group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #2a2a35;
+}
+
+.genre-group-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.genre-group-title i {
+  color: #00d2ff;
+  font-size: 1.15rem;
+}
+
+.genre-group-title h2 {
+  font-size: 1.15rem;
+  color: #f4f4f5;
+  margin: 0;
+}
+
+.genre-count-badge {
+  font-size: 0.78rem;
+  font-weight: bold;
+  color: #a78bfa;
+  background-color: rgba(124, 58, 237, 0.15);
+  border: 1px solid rgba(124, 58, 237, 0.4);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* Grid Kartu Game Ramping */
+.genre-games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.genre-game-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  background-color: #121216;
+  border: 1px solid #2d2d36;
+  border-radius: 8px;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.genre-game-card:hover {
+  transform: translateY(-3px);
+  border-color: #5a22c9;
+  background-color: #191922;
+  box-shadow: 0 6px 16px rgba(90, 34, 201, 0.28);
+}
+
+.genre-game-thumb {
+  width: 92px;
+  height: 54px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid #3a3a45;
+}
+
+.genre-game-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.genre-game-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.genre-game-info h3 {
+  font-size: 0.92rem;
+  color: #f1f1f3;
+  margin-bottom: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.genre-game-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.genre-empty {
+  text-align: center;
+  padding: 36px 20px;
+  color: #adadb8;
+}
+
+.genre-empty i {
+  font-size: 2rem;
+  color: #5a22c9;
+  margin-bottom: 10px;
+}

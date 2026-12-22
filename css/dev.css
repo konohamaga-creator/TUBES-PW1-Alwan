@@ -1,0 +1,216 @@
+/* ===== HALAMAN DEV GAME (dev.php) ===== */
+.dev-filter-bar {
+  padding: 20px;
+}
+
+.dev-intro h1 {
+  font-size: 1.4rem;
+  color: #f4f4f5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.dev-intro h1 i {
+  color: #00d2ff;
+}
+
+.dev-intro p {
+  font-size: 0.92rem;
+  color: #a1a1aa;
+  margin-bottom: 16px;
+}
+
+.dev-filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dev-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background-color: #121216;
+  border: 1px solid #2d2d36;
+  color: #d4d4d8;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.dev-pill:hover {
+  border-color: #5a22c9;
+  color: #fff;
+  background-color: #1b1829;
+}
+
+.dev-pill.active {
+  background-color: #2b7fff;
+  border-color: #2b7fff;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(43, 127, 255, 0.45);
+}
+
+.pill-count {
+  background-color: rgba(255, 255, 255, 0.14);
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+}
+
+/* Grid Kartu Studio */
+.dev-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 18px;
+}
+
+.dev-studio-card {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dev-studio-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #2a2a35;
+}
+
+.dev-studio-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background-color: #121216;
+  border: 1px solid #3a3a45;
+  color: #00d2ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.dev-studio-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.dev-studio-title h2 {
+  font-size: 1.05rem;
+  color: #f4f4f5;
+  margin: 0 0 3px 0;
+}
+
+.dev-country-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: #9ca3af;
+}
+
+.dev-count-badge {
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #a78bfa;
+  background-color: rgba(124, 58, 237, 0.15);
+  border: 1px solid rgba(124, 58, 237, 0.4);
+  padding: 4px 10px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.dev-studio-desc {
+  font-size: 0.87rem;
+  color: #a1a1aa;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Daftar Game di Dalam Kartu Studio */
+.dev-games-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dev-game-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  background-color: #121216;
+  border: 1px solid #2d2d36;
+  border-radius: 8px;
+}
+
+.dev-game-thumb {
+  width: 78px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid #3a3a45;
+}
+
+.dev-game-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dev-game-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #f1f1f3;
+}
+
+.dev-empty {
+  text-align: center;
+  padding: 36px 20px;
+  color: #adadb8;
+}
+
+.dev-empty i {
+  font-size: 2rem;
+  color: #5a22c9;
+  margin-bottom: 10px;
+}
+
+/* Logo Asli Studio Developer */
+.dev-studio-icon.has-logo {
+  width: 56px;
+  height: 44px;
+  background-color: #ffffff;
+  border: 1px solid #3a3a45;
+  padding: 5px;
+  overflow: hidden;
+}
+
+.dev-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Logo Kecil di Tombol Filter (Pill) */
+.dev-pill-logo {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  background-color: #ffffff;
+  border-radius: 4px;
+  padding: 2px;
+  flex-shrink: 0;
+}

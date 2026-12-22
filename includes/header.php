@@ -97,19 +97,19 @@ if (!isset($totalGames)) {
           <i class="fa-solid fa-gamepad"></i>
           <span>Games</span>
         </a>
-        <a href="genre.php" class="<?= $activePage === 'genre' ? 'active' : '' ?>">
+        <a href="Genre-Games.php" class="<?= $activePage === 'genre' ? 'active' : '' ?>">
           <i class="fa-solid fa-layer-group"></i>
           <span>Genre Games</span>
         </a>
-        <a href="history.php" class="<?= $activePage === 'history' ? 'active' : '' ?>">
+        <a href="History-Games.php" class="<?= $activePage === 'history' ? 'active' : '' ?>">
           <i class="fa-solid fa-clock-rotate-left"></i>
           <span>History Games</span>
         </a>
-        <a href="country.php" class="<?= $activePage === 'country' ? 'active' : '' ?>">
+        <a href="Country-Games.php" class="<?= $activePage === 'country' ? 'active' : '' ?>">
           <i class="fa-solid fa-flag"></i>
           <span>Country Games</span>
         </a>
-        <a href="dev.php" class="<?= $activePage === 'dev' ? 'active' : '' ?>">
+        <a href="Dev-Game.php" class="<?= $activePage === 'dev' ? 'active' : '' ?>">
           <i class="fa-solid fa-user"></i>
           <span>Dev Game</span>
         </a>

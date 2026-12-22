@@ -1,0 +1,185 @@
+/* ===== HALAMAN HISTORY GAMES (history.php) ===== */
+.history-filter-bar {
+  padding: 20px;
+}
+
+.history-intro h1 {
+  font-size: 1.4rem;
+  color: #f4f4f5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.history-intro h1 i {
+  color: #00d2ff;
+}
+
+.history-intro p {
+  font-size: 0.92rem;
+  color: #a1a1aa;
+  margin-bottom: 16px;
+}
+
+.history-filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.history-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background-color: #121216;
+  border: 1px solid #2d2d36;
+  color: #d4d4d8;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.history-pill:hover {
+  border-color: #5a22c9;
+  color: #fff;
+  background-color: #1b1829;
+}
+
+.history-pill.active {
+  background-color: #2b7fff;
+  border-color: #2b7fff;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(43, 127, 255, 0.45);
+}
+
+/* Timeline Vertikal */
+.history-timeline-card {
+  padding: 24px 20px;
+}
+
+.history-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.history-timeline::before {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(180deg, #2b7fff 0%, #5a22c9 60%, #27272a 100%);
+}
+
+.era-block {
+  position: relative;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.era-marker {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: #121216;
+  border: 2px solid #2b7fff;
+  color: #00d2ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  z-index: 1;
+  box-shadow: 0 0 12px rgba(43, 127, 255, 0.35);
+}
+
+.era-content {
+  flex: 1;
+  min-width: 0;
+  background-color: #121216;
+  border: 1px solid #2d2d36;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.era-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.era-badge {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #a78bfa;
+  background-color: rgba(124, 58, 237, 0.16);
+  border: 1px solid rgba(124, 58, 237, 0.45);
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+.era-header h2 {
+  font-size: 1.15rem;
+  color: #f4f4f5;
+  margin: 0;
+}
+
+.era-summary {
+  font-size: 0.9rem;
+  color: #a1a1aa;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+/* Grid Momen Penting */
+.era-events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.era-event-item {
+  background-color: #18181f;
+  border: 1px solid #2a2a35;
+  border-radius: 8px;
+  padding: 12px 14px;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.era-event-item:hover {
+  border-color: #5a22c9;
+  transform: translateY(-2px);
+}
+
+.event-year {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #00d2ff;
+  margin-bottom: 4px;
+}
+
+.era-event-item h3 {
+  font-size: 0.94rem;
+  color: #f4f4f5;
+  margin-bottom: 6px;
+}
+
+.era-event-item p {
+  font-size: 0.82rem;
+  color: #9ca3af;
+  line-height: 1.45;
+  margin: 0;
+}
