@@ -56,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         </a>
         <ul class="sidebar-menu">
             <li><a href="dashboard.php"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a></li>
-            <li><a href="artikel-game.php" class="active"><i class="fa-solid fa-gamepad"></i><span>Artikel Game</span></a></li>
+            <li><a href="artikel-game.php" class="active"><i class="fa-solid fa-gamepad"></i><span>Artikel Games</span></a></li>
             <li><a href="index.php"><i class="fa-solid fa-globe"></i><span>Web Publik</span></a></li>
         </ul>
     </aside>

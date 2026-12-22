@@ -13,7 +13,7 @@ if ($conn->connect_error) {
     die("Koneksi gagal: " . $conn->connect_error);
 }
 
-// Hitung total game, total genre unik, & total user terdaftar
+// Hitung total game, total genre unik, total user terdaftar, & total katalog games
 $resGames = $conn->query("SELECT COUNT(*) AS total_game FROM games");
 $totalGames = $resGames ? $resGames->fetch_assoc()['total_game'] : 0;
 
@@ -22,6 +22,14 @@ $totalGenres = $resGenres ? $resGenres->fetch_assoc()['total_genre'] : 0;
 
 $resUsers = $conn->query("SELECT COUNT(*) AS total FROM auth");
 $totalUsers = $resUsers ? $resUsers->fetch_assoc()['total'] : 0;
+
+// Cek apakah tabel katalog_games sudah dibuat agar tidak error
+$totalKatalog = 0;
+$checkKatalog = $conn->query("SHOW TABLES LIKE 'katalog_games'");
+if ($checkKatalog && $checkKatalog->num_rows > 0) {
+    $resKatalog = $conn->query("SELECT COUNT(*) AS total_katalog FROM katalog_games");
+    $totalKatalog = $resKatalog ? $resKatalog->fetch_assoc()['total_katalog'] : 0;
+}
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -51,7 +59,13 @@ $totalUsers = $resUsers ? $resUsers->fetch_assoc()['total'] : 0;
             <li>
                 <a href="artikel-game.php">
                     <i class="fa-solid fa-gamepad"></i>
-                    <span>Artikel Game</span>
+                    <span>Artikel Games</span>
+                </a>
+            </li>
+            <li>
+                <a href="katalog-games.php">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Katalog Games</span>
                 </a>
             </li>
             <li>
@@ -94,14 +108,22 @@ $totalUsers = $resUsers ? $resUsers->fetch_assoc()['total'] : 0;
                 <span>Hi, Selamat Datang <strong><?= htmlspecialchars($_SESSION['username']); ?></strong>! Halaman ini diproteksi oleh PHP Session.</span>
             </div>
 
-            <!-- 3 KARTU STATISTIK BERWARNA -->
+            <!-- 4 KARTU STATISTIK BERWARNA -->
             <div class="stats-grid">
                 <div class="stat-card blue">
                     <div class="stat-info">
-                        <span>Artikel Game</span>
+                        <span>Artikel Games</span>
                         <h3><?= $totalGames; ?></h3>
                     </div>
                     <i class="fa-solid fa-gamepad stat-icon"></i>
+                </div>
+
+                <div class="stat-card purple">
+                    <div class="stat-info">
+                        <span>Katalog Games</span>
+                        <h3><?= $totalKatalog; ?></h3>
+                    </div>
+                    <i class="fa-solid fa-download stat-icon"></i>
                 </div>
 
                 <div class="stat-card gold">

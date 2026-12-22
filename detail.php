@@ -14,7 +14,7 @@ $dariDashboard = (isset($_GET['from']) && $_GET['from'] === 'dashboard');
 
 if ($dariArtikel) {
     $linkKembali = 'artikel-game.php';
-    $teksKembali = '&larr; Kembali ke Daftar Artikel Game';
+    $teksKembali = '&larr; Kembali ke Daftar Artikel Games';
 } elseif ($dariDashboard) {
     $linkKembali = 'dashboard.php';
     $teksKembali = '&larr; Kembali ke Dashboard';

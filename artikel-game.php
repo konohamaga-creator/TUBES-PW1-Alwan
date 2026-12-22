@@ -19,7 +19,7 @@ $totalGames = $game->countGames();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Artikel Game - Game Wiki</title>
+    <title>Artikel Games - Game Wiki</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="css/dashboard.css?v=4">
 </head>
@@ -42,7 +42,13 @@ $totalGames = $game->countGames();
             <li>
                 <a href="artikel-game.php" class="active">
                     <i class="fa-solid fa-gamepad"></i>
-                    <span>Artikel Game</span>
+                    <span>Artikel Games</span>
+                </a>
+            </li>
+            <li>
+                <a href="katalog-games.php">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Katalog Games</span>
                 </a>
             </li>
             <li>
@@ -76,12 +82,12 @@ $totalGames = $game->countGames();
         <main class="dashboard-content">
             <h1 class="page-title">
                 <i class="fa-solid fa-gamepad"></i>
-                <span>Artikel Game</span>
+                <span>Artikel Games</span>
             </h1>
 
             <!-- TOMBOL TAMBAH ARTIKEL GAME -->
             <a href="tambah-game.php" class="btn-tambah">
-                <i class="fa-solid fa-circle-plus"></i> Tambah Artikel Game
+                <i class="fa-solid fa-circle-plus"></i> Tambah Artikel Games
             </a>
 
             <!-- NOTIFIKASI PESAN CRUD (sukses, edited, deleted, gagal) -->
@@ -119,7 +125,7 @@ $totalGames = $game->countGames();
             <!-- TABEL DAFTAR GAME -->
             <section class="table-card">
                 <div class="table-card-header">
-                    <h3>Daftar Artikel Game di Database (<?= $totalGames; ?>)</h3>
+                    <h3>Daftar Artikel Games di Database (<?= $totalGames; ?>)</h3>
                 </div>
 
                 <div class="table-responsive">
