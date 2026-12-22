@@ -5,6 +5,37 @@ require_once 'model/Game.php';
 $gameModel = new Game();
 $resultGames = $gameModel->getAllGames();
 $totalGames = $gameModel->countGames();
+
+// Tampung data game KHUSUS untuk Update Games (dinamis dari database)
+$games = [];
+while ($row = $resultGames->fetch_assoc()) {
+    $games[] = $row;
+}
+
+// Array KHUSUS untuk Hero Slider (mendukung 'image' dan 'video')
+// Kalau sudah punya video loop (.mp4), ganti 'file' & ubah 'tipe' jadi 'video'
+$heroSlides = [
+    [
+        'judul' => 'JELAJAHI DUNIA GAME',
+        'file'  => 'zelda2.mp4',
+        'tipe'  => 'video'
+    ],
+    [
+        'judul' => 'TEMUKAN PETUALANGAN BARU',
+        'file'  => 'mc1.mp4',
+        'tipe'  => 'video'
+    ],
+    [
+        'judul' => 'PANDUAN & STRATEGI LENGKAP',
+        'file'  => 'mc2.mp4',
+        'tipe'  => 'video'
+    ],
+    [
+        'judul' => 'ENSIKLOPEDIA PARA GAMERS',
+        'file'  => 'zelda3.mp4',
+        'tipe'  => 'video'
+    ],
+];
 ?>
 
 <!doctype html>
@@ -13,7 +44,7 @@ $totalGames = $gameModel->countGames();
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Game Wiki</title>
-    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/style.css?v=4">
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -123,20 +154,46 @@ $totalGames = $gameModel->countGames();
     <!-- CONTENT (Style: Blox Fruits Wiki) -->
     <div class="container main-layout">
       <main class="main-content">
-        <!-- Welcome Box -->
+        <!-- Welcome Box (Hero Slider) -->
         <section class="card welcome-box">
           <h2>Welcome to Game Wiki!</h2>
-          <div class="welcome-banner">
-            <img
-              src="img/zelda2.jpg"
-              alt="Featured Game Artwork"
-              class="hero-artwork"
-            />
-            <div class="banner-overlay">
-              <i class="fa-solid fa-shield-halved main-logo-icon"></i>
-              <h3>JELAJAHI DUNIA GAME</h3>
+          <div class="welcome-banner" id="heroViewport">
+            <div class="hero-slider">
+              <?php foreach ($heroSlides as $i => $slide): ?>
+                <div class="hero-slide <?= $i === 0 ? 'active' : '' ?>">
+                  <?php if ($slide['tipe'] === 'video'): ?>
+                    <video
+                      src="video/<?= htmlspecialchars($slide['file']); ?>"
+                      class="hero-artwork"
+                      autoplay
+                      loop
+                      muted
+                      playsinline
+                    ></video>
+                  <?php else: ?>
+                    <img
+                      src="img/<?= htmlspecialchars($slide['file']); ?>"
+                      alt="<?= htmlspecialchars($slide['judul']); ?>"
+                      class="hero-artwork"
+                    />
+                  <?php endif; ?>
+                  <div class="banner-overlay">
+                    <h3><?= htmlspecialchars($slide['judul']); ?></h3>
+                  </div>
+                </div>
+              <?php endforeach; ?>
             </div>
+
+            <!-- Tombol navigasi & titik indikator -->
+            <button type="button" class="hero-nav prev" id="heroPrev" aria-label="Slide sebelumnya">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" class="hero-nav next" id="heroNext" aria-label="Slide berikutnya">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <div class="hero-dots" id="heroDots"></div>
           </div>
+
           <p class="stats-text">
             Selamat datang di Game Wiki! Ini adalah tempat berkumpulnya para
             pemain untuk berbagi ilmu, strategi, dan panduan lengkap tentang
@@ -153,14 +210,14 @@ $totalGames = $gameModel->countGames();
         <section class="card updates-section">
           <h3>Update Games</h3>
           <div class="updates-grid">
-            <?php while ($game = $resultGames->fetch_assoc()) : ?>
+            <?php foreach ($games as $game) : ?>
               <a href="detail.php?id=<?= $game['id_game']; ?>" class="update-card" style="text-decoration: none; color: inherit;">
                 <div class="thumb">
                   <img src="img/<?= htmlspecialchars($game['gambar']); ?>" alt="<?= htmlspecialchars($game['judul']); ?>" />
                 </div>
                 <p><?= htmlspecialchars($game['judul']); ?></p>
               </a>
-            <?php endwhile; ?>
+            <?php endforeach; ?>
           </div>
         </section>
       </main>
@@ -186,5 +243,7 @@ $totalGames = $gameModel->countGames();
         </div>
       </div>
     </footer>
+
+    <script src="js/index.js"></script>
   </body>
 </html>
