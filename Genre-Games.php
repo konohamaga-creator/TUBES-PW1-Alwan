@@ -10,43 +10,48 @@ $conn = new mysqli("localhost", "root", "", "db_gamewiki");
 if ($conn->connect_error) {
     die("Koneksi gagal: " . $conn->connect_error);
 }
+$conn->set_charset("utf8mb4");
 
-// Mapping genre untuk game dari tabel katalog_games
-$katalogGenres = [
-    'Minecraft' => 'Sandbox / Survival',
-    'Shadow of the Colossus' => 'Action-Adventure',
-    'Monster Hunter Freedom Unite' => 'Action RPG',
-];
+// 1. Ambil cover gambar cadangan dari tabel games & katalog_games berdasarkan judul
+$gameImages = [];
 
-$allItems = [];
-
-// 1. Ambil dari tabel games
 $resultGames = $gameModel->getAllGames();
 if ($resultGames) {
     while ($row = $resultGames->fetch_assoc()) {
-        $genre = !empty($row['genre']) ? trim($row['genre']) : 'Lainnya';
-        $allItems[] = [
-            'judul' => $row['judul'],
-            'gambar' => $row['gambar'],
-            'genre' => $genre,
-        ];
+        $gameImages[$row['judul']] = $row['gambar'];
     }
 }
 
-// 2. Ambil dari tabel katalog_games
 $checkKatalog = $conn->query("SHOW TABLES LIKE 'katalog_games'");
 if ($checkKatalog && $checkKatalog->num_rows > 0) {
-    $resultKatalog = $conn->query("SELECT * FROM katalog_games ORDER BY id_katalog DESC");
+    $resultKatalog = $conn->query("SELECT judul, gambar FROM katalog_games");
     if ($resultKatalog) {
         while ($row = $resultKatalog->fetch_assoc()) {
-            $judul = $row['judul'];
-            $genre = $katalogGenres[$judul] ?? 'Lainnya';
-            $allItems[] = [
-                'judul' => $judul,
-                'gambar' => $row['gambar'],
-                'genre' => $genre,
-            ];
+            $gameImages[$row['judul']] = $row['gambar'];
         }
+    }
+}
+
+// 2. Ambil semua data game & genre langsung dari tabel game_meta
+$allItems = [];
+$resMeta = $conn->query("
+    SELECT judul, gambar, genre
+    FROM game_meta
+    WHERE genre IS NOT NULL AND TRIM(genre) != ''
+    ORDER BY judul ASC
+");
+
+if ($resMeta) {
+    while ($row = $resMeta->fetch_assoc()) {
+        $cover = !empty($row['gambar'])
+            ? $row['gambar']
+            : ($gameImages[$row['judul']] ?? '');
+
+        $allItems[] = [
+            'judul'  => $row['judul'],
+            'gambar' => $cover,
+            'genre'  => trim($row['genre']),
+        ];
     }
 }
 
@@ -103,6 +108,7 @@ function getGenreIcon($genre) {
     if ($g === 'action') return 'fa-bolt';
     if ($g === 'adventure') return 'fa-compass';
     if (strpos($g, 'rpg') !== false) return 'fa-shield-halved';
+    if (strpos($g, 'moba') !== false) return 'fa-swords';
     if (strpos($g, 'sandbox') !== false || strpos($g, 'survival') !== false) return 'fa-cubes';
     if (strpos($g, 'strategy') !== false) return 'fa-chess-knight';
     if (strpos($g, 'simulation') !== false || strpos($g, 'casual') !== false) return 'fa-utensils';
@@ -161,10 +167,16 @@ require_once 'includes/header.php';
                 <?php foreach ($gamesInGenre as $game): ?>
                   <div class="genre-game-card">
                     <div class="genre-game-thumb">
-                      <img
-                        src="img/<?= htmlspecialchars($game['gambar']); ?>"
-                        alt="<?= htmlspecialchars($game['judul']); ?>"
-                      />
+                      <?php if (!empty($game['gambar'])): ?>
+                        <img
+                          src="img/<?= htmlspecialchars($game['gambar']); ?>"
+                          alt="<?= htmlspecialchars($game['judul']); ?>"
+                        />
+                      <?php else: ?>
+                        <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:#18181b; color:#52525b;">
+                          <i class="fa-solid fa-gamepad" style="font-size:1.5rem;"></i>
+                        </div>
+                      <?php endif; ?>
                     </div>
                     <div class="genre-game-info">
                       <h3><?= htmlspecialchars($game['judul']); ?></h3>

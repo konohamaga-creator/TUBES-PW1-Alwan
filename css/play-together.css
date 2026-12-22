@@ -1,0 +1,253 @@
+/* ===== HALAMAN PLAY TOGETHER (play-together.php) ===== */
+.play-filter-bar {
+  padding: 20px;
+}
+
+.play-intro h1 {
+  font-size: 1.4rem;
+  color: #f4f4f5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.play-intro h1 i {
+  color: #00d2ff;
+}
+
+.play-intro p {
+  font-size: 0.92rem;
+  color: #a1a1aa;
+  margin-bottom: 16px;
+}
+
+.play-filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.play-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background-color: #121216;
+  border: 1px solid #2d2d36;
+  color: #d4d4d8;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.play-pill:hover {
+  border-color: #5a22c9;
+  color: #fff;
+  background-color: #1b1829;
+}
+
+.play-pill.active {
+  background-color: #2b7fff;
+  border-color: #2b7fff;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(43, 127, 255, 0.45);
+}
+
+.pill-count {
+  background-color: rgba(255, 255, 255, 0.14);
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+}
+
+/* Grid Kartu Game Mabar */
+.play-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 18px;
+}
+
+.play-game-card {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.play-game-thumb {
+  width: 100%;
+  height: 170px;
+  background-color: #121216;
+  border-bottom: 1px solid #2d2d36;
+  overflow: hidden;
+}
+
+.play-game-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.play-thumb-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  color: #5a22c9;
+}
+
+.play-game-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.play-game-body h2 {
+  font-size: 1.1rem;
+  color: #f4f4f5;
+  margin: 0;
+}
+
+.play-mode-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.play-mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #a78bfa;
+  background-color: rgba(124, 58, 237, 0.16);
+  border: 1px solid rgba(124, 58, 237, 0.45);
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.play-game-desc {
+  font-size: 0.87rem;
+  color: #a1a1aa;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.play-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  background-color: #121216;
+  border: 1px solid #2a2a35;
+  border-radius: 8px;
+}
+
+.play-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: #d4d4d8;
+}
+
+.play-meta-item i {
+  color: #00d2ff;
+  width: 16px;
+  text-align: center;
+}
+
+.play-tip-box {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  background-color: rgba(43, 127, 255, 0.1);
+  border: 1px solid rgba(43, 127, 255, 0.3);
+  border-radius: 8px;
+  font-size: 0.8rem;
+  color: #dbeafe;
+  line-height: 1.45;
+}
+
+.play-tip-box i {
+  color: #facc15;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* Checklist Sebelum Mabar */
+.play-checklist-card {
+  padding: 20px;
+}
+
+.play-checklist-card h3 {
+  font-size: 1.05rem;
+  color: #f4f4f5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.play-checklist-card h3 i {
+  color: #22c55e;
+}
+
+.play-checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background-color: #121216;
+  border: 1px solid #2d2d36;
+  border-radius: 8px;
+}
+
+.checklist-item i {
+  font-size: 1.15rem;
+  color: #00d2ff;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.checklist-item h4 {
+  font-size: 0.92rem;
+  color: #f4f4f5;
+  margin: 0 0 4px 0;
+}
+
+.checklist-item p {
+  font-size: 0.82rem;
+  color: #9ca3af;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.play-empty {
+  text-align: center;
+  padding: 36px 20px;
+  color: #adadb8;
+}
+
+.play-empty i {
+  font-size: 2rem;
+  color: #5a22c9;
+  margin-bottom: 10px;
+}

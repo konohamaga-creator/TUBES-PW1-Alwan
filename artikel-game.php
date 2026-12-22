@@ -52,6 +52,36 @@ $totalGames = $game->countGames();
                 </a>
             </li>
             <li>
+                <a href="kelola-genre.php">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Genre Games</span>
+                </a>
+            </li>
+            <li>
+                <a href="kelola-history.php">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>History Games</span>
+                </a>
+            </li>
+            <li>
+                <a href="kelola-country.php">
+                    <i class="fa-solid fa-flag"></i>
+                    <span>Country Games</span>
+                </a>
+            </li>
+            <li>
+                <a href="kelola-dev.php">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <span>Dev Game</span>
+                </a>
+            </li>
+            <li>
+                <a href="kelola-play.php">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Play Together</span>
+                </a>
+            </li>
+            <li>
                 <a href="index.php">
                     <i class="fa-solid fa-globe"></i>
                     <span>Web Publik</span>

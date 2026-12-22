@@ -113,7 +113,7 @@ if (!isset($totalGames)) {
           <i class="fa-solid fa-user"></i>
           <span>Dev Game</span>
         </a>
-        <a href="play-together.php" class="<?= $activePage === 'play' ? 'active' : '' ?>">
+        <a href="Play-Together.php" class="<?= $activePage === 'play' ? 'active' : '' ?>">
           <i class="fa-solid fa-users"></i>
           <span>Play Together</span>
         </a>
