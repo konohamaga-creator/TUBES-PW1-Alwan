@@ -12,6 +12,47 @@ $conn = new mysqli("localhost", "root", "", "db_gamewiki");
 if ($conn->connect_error) {
     die("Koneksi gagal: " . $conn->connect_error);
 }
+$conn->set_charset("utf8mb4");
+
+// Ambil semua ikon Font Awesome yang cocok untuk platform (mendukung gabungan, tanpa duplikat)
+function getPlatformIcons(string $platform): array {
+    $p = strtolower(trim($platform));
+    $icons = [];
+
+    $addIcon = static function (string $iconClass) use (&$icons): void {
+        if (!in_array($iconClass, $icons, true)) {
+            $icons[] = $iconClass;
+        }
+    };
+
+    if (str_contains($p, 'android')) {
+        $addIcon('fa-brands fa-android');
+    }
+    if (str_contains($p, 'ios') || str_contains($p, 'iphone') || str_contains($p, 'ipad')) {
+        $addIcon('fa-brands fa-apple');
+    }
+    if (str_contains($p, 'ps') || str_contains($p, 'psp') || str_contains($p, 'playstation')) {
+        $addIcon('fa-brands fa-playstation');
+    }
+    if (str_contains($p, 'xbox')) {
+        $addIcon('fa-brands fa-xbox');
+    }
+    if (str_contains($p, 'switch') || str_contains($p, 'nintendo')) {
+        $addIcon('fa-solid fa-gamepad');
+    }
+    if (str_contains($p, 'steam')) {
+        $addIcon('fa-brands fa-steam');
+    }
+    if (str_contains($p, 'pc') || str_contains($p, 'windows')) {
+        $addIcon('fa-desktop');
+    }
+
+    if (empty($icons)) {
+        $addIcon('fa-solid fa-gamepad');
+    }
+
+    return $icons;
+}
 
 $pesan = "";
 $editData = null;
@@ -237,13 +278,22 @@ if ($result) {
                     <tbody>
                         <?php if (!empty($katalogList)): ?>
                             <?php foreach ($katalogList as $i => $item): ?>
+                                <?php $platformIcons = getPlatformIcons((string) ($item['platform'] ?? '')); ?>
                                 <tr>
                                     <td><?= $i + 1; ?></td>
                                     <td>
                                         <img src="img/<?= htmlspecialchars($item['gambar']); ?>" class="katalog-cover" alt="">
                                     </td>
                                     <td><strong><?= htmlspecialchars($item['judul']); ?></strong></td>
-                                    <td><?= htmlspecialchars($item['platform']); ?></td>
+                                    <td>
+                                        <span style="display: inline-flex; align-items: center; gap: 6px;">
+                                            <?php foreach ($platformIcons as $iconClass): ?>
+                                                <?php $prefix = (str_contains($iconClass, 'fa-brands') || str_contains($iconClass, 'fa-solid')) ? '' : 'fa-solid '; ?>
+                                                <i class="<?= htmlspecialchars($prefix . $iconClass); ?>" style="color: #00d2ff;"></i>
+                                            <?php endforeach; ?>
+                                            <span><?= htmlspecialchars($item['platform']); ?></span>
+                                        </span>
+                                    </td>
                                     <td>
                                         <a href="<?= htmlspecialchars($item['link_download']); ?>" target="_blank" style="color: #00d2ff;">
                                             Buka Link
